@@ -45,8 +45,8 @@ body{background:#0B0D22;color:#fff;min-height:100vh;overflow-x:hidden}
     <label class="t"><input type="radio" name="role" value="teacher"><span>🧑‍🏫 Teacher</span></label>
    </div>
    <p class="tn" id="tn"></p>
-   <label class="l" for="nm">Full name</label><input type="text" id="nm" maxlength="40" autocomplete="name" placeholder="e.g. Aman Verma">
-   <label class="l" for="idn" id="idl">Admission number</label><input type="text" id="idn" maxlength="20" placeholder="e.g. MCA2024015">
+   <label class="l" for="nm">Full name</label><input type="text" id="nm" maxlength="40" autocomplete="name" placeholder="e.g. Himanshu Kumar">
+   <label class="l" for="idn" id="idl">Admission number</label><input type="text" id="idn" maxlength="10" placeholder="e.g. 2166260***">
    <label class="l" for="mob">Mobile number</label><input type="tel" id="mob" maxlength="10" inputmode="numeric" autocomplete="tel" placeholder="10-digit number">
    <label class="l" for="dep">Department</label><select id="dep"><option value="">Select department</option></select>
    <div class="er" id="er" role="alert"></div>
@@ -60,7 +60,7 @@ body{background:#0B0D22;color:#fff;min-height:100vh;overflow-x:hidden}
 const q=id=>document.getElementById(id),radios=[...document.querySelectorAll('input[name=role]')];
 q("dep").innerHTML+=DEPTS.map(d=>`<option>${d}</option>`).join("");
 const role=()=>radios.find(r=>r.checked).value;
-function sync(){const t=role()==="teacher";q("idl").textContent=t?"Employee ID":"Admission number";q("idn").placeholder=t?"e.g. EMP1042":"e.g. MCA2024015";
+function sync(){const t=role()==="teacher";q("idl").textContent=t?"Employee ID":"Admission number";q("idn").placeholder=t?"e.g. EMP1042":"e.g. 2166260***";
  q("tn").textContent=t?"Teacher orders are shown in green and handled first. (Demo policy, subject to university approval.)":""}
 radios.forEach(r=>r.onchange=sync);sync();
 q("go").onclick=()=>{const u={name:q("nm").value.trim(),idno:q("idn").value.trim().toUpperCase(),mobile:q("mob").value.trim(),role:role(),dept:q("dep").value},e=m=>{q("er").textContent=m};
